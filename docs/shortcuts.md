@@ -4,9 +4,9 @@
 
 | Shortcut | Action |
 |---|---|
-| `⌘N` | New session (in the current folder) |
+| `⌘N` | New connection |
 | `⌘⇧L` | Show saved sessions |
-| `⌘D` | Duplicate Session — open a second connection to the focused live session |
+| `⌘D` | Duplicate selected session |
 | `⌘K` | Focus the sidebar search |
 | `⌘↩` | Connect (or switch to the live terminal) |
 
@@ -19,14 +19,13 @@
 | `⌘G` | Next match |
 | `⌘⇧G` | Previous match |
 | `⌘E` | Use selection for find |
-| `⌘⇧V` | Open the snippets popover |
 
 ## Panes (split view)
 
 | Shortcut | Action |
 |---|---|
-| `⌘]` | Focus next pane |
-| `⌘[` | Focus previous pane |
+| `⌘]` | Focus the other pane |
+| `⌘[` | Focus the other pane back |
 
 ## App
 

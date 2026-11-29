@@ -10,9 +10,7 @@ look and behave.
   app's green palette
 - **Colours &amp; palette editor** — ANSI palette and terminal colors,
   editable per session or for everything via Default Settings
-- **Font, size and window** — font, font size (13 pt default), columns ×
-  rows (80 × 24) on the Window pane
-- **Cursor** — block / underline / vertical line, blinking or steady
+- **Cursor** — block / underline / bar, blinking or steady
 
 ![The palette editor](img/terminal-palette.png)
 
@@ -29,10 +27,8 @@ two terminals, or a terminal and its files.
 
 ## Bell &amp; alerts
 
-The **Bell** pane controls what a terminal bell does: nothing, the system
-alert sound, or a visual flash of the window — plus a **Dock** indication
-that flashes the icon briefly or bounces it until you switch to MaciTTY. A
-bell that fires too often is temporarily silenced.
+Control what a terminal bell does: audible bell, visual flash, and **Dock
+alerts** — bounce the icon when a background session beeps or finishes.
 
 ## Behaviour
 
@@ -44,15 +40,14 @@ bell that fires too often is temporarily silenced.
 
 ## Keyboard &amp; charset
 
-- **Keyboard modes** — Backspace, Home/End, function-key and keypad modes
-  for applications that distinguish them
-- **Option as Meta** — make the Option key send an ESC prefix
-- **Character sets** — **26 charsets**: UTF-8 plus the legacy encodings
+- **Keyboard modes** — function-key and keypad modes for applications that
+  distinguish them
+- **Character sets** — **27 charsets**: UTF-8 plus the legacy encodings
   for gear and systems that predate Unicode
 
 ## App icon
 
-Four app icons to pick from in **Settings → Appearance** — Matrix, Monitor,
-Outline and Peek.
+Four alternate app icons to pick from in Settings — including variants for
+light and dark docks.
 
 ![The app icon picker](img/terminal-icons.png)

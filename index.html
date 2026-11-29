@@ -163,8 +163,8 @@
         <div class="pain-card">
           <p class="pain">“SSH in one app, file transfer in another — credentials in both.”</p>
           <p class="fix-lead">Files included.</p>
-          <p class="fix">A dual-pane SFTP browser in the same window, signed in with the
-          session's saved credentials — drag &amp; drop transfers and remote files editable in
+          <p class="fix">A dual-pane SFTP browser in the same window, on the same
+          connection — drag &amp; drop transfers and remote files editable in
           your local editor.</p>
         </div>
 
@@ -189,26 +189,27 @@
   <!-- SCREENSHOTS -->
   <section id="screenshots" class="section">
     <div class="wrap">
-      <div class="section-head sc-head">
+      <div class="section-head">
         <h2 class="section-title">See it in action</h2>
         <p class="section-sub">Sessions, terminal and file transfer — all in one window.</p>
       </div>
 
-      <div class="showcase" id="showcase">
-        <div class="sc-tabs" role="tablist" aria-label="App screenshots">
-          <button class="sc-tab" role="tab" id="sc-tab-live" aria-controls="sc-panel" aria-selected="true" tabindex="0"><span>Library &amp; monitoring</span><i class="sc-progress" aria-hidden="true"></i></button>
-          <button class="sc-tab" role="tab" id="sc-tab-search" aria-controls="sc-panel" aria-selected="false" tabindex="-1"><span>Search &amp; tags</span><i class="sc-progress" aria-hidden="true"></i></button>
-          <button class="sc-tab" role="tab" id="sc-tab-terminal" aria-controls="sc-panel" aria-selected="false" tabindex="-1"><span>Terminal</span><i class="sc-progress" aria-hidden="true"></i></button>
-          <button class="sc-tab" role="tab" id="sc-tab-files" aria-controls="sc-panel" aria-selected="false" tabindex="-1"><span>Files (SFTP)</span><i class="sc-progress" aria-hidden="true"></i></button>
+      <div class="app-window" id="slideshow">
+        <div class="title-bar">
+          <span class="tl-dot"></span><span class="tl-dot"></span><span class="tl-dot"></span>
+          <span class="window-title">MaciTTY — ubuntu VM · ssh</span>
         </div>
-        <p class="sc-desc" id="sc-desc" aria-live="polite">All your servers in one place — grouped in folders, tagged, with live CPU, memory and disk.</p>
-        <div class="sc-stage" id="sc-panel" role="tabpanel" aria-labelledby="sc-tab-live">
-          <img class="sc-shot on" src="shot-live.png" alt="Session library with folders, tagged sessions and live CPU, memory and disk metrics in the sidebar" data-desc="All your servers in one place — grouped in folders, tagged, with live CPU, memory and disk." width="1024" height="680">
-          <img class="sc-shot" aria-hidden="true" src="shot-settings.png" alt="Session search matching a tag, with the session editor showing tags, notes and monitoring settings" data-desc="Search matches names, hosts and tags; every session keeps its own notes and settings." width="1024" height="680" loading="lazy" decoding="async">
-          <img class="sc-shot" aria-hidden="true" src="shot-terminal.png" alt="Embedded terminal showing a live SSH session" data-desc="A fast native terminal, embedded right next to your library." width="1024" height="680" loading="lazy" decoding="async">
-          <img class="sc-shot" aria-hidden="true" src="shot-files.png" alt="Dual-pane SFTP browser with a transfer history strip at the bottom" data-desc="Dual-pane SFTP with a history of every operation and Finder drag &amp; drop." width="1024" height="680" loading="lazy" decoding="async">
+        <div class="slides">
+          <figure class="slide"><img src="shot-live.png" alt="Session library with folders, tagged sessions and live CPU, memory and disk metrics in the sidebar" width="1024" height="680"></figure>
+          <figure class="slide"><img src="shot-settings.png" alt="Session search matching a tag, with the session editor showing tags, notes and monitoring settings" width="1024" height="680"></figure>
+          <figure class="slide"><img src="shot-terminal.png" alt="Embedded terminal showing a live SSH session" width="1024" height="680"></figure>
+          <figure class="slide"><img src="shot-files.png" alt="Dual-pane SFTP browser with a transfer history strip at the bottom" width="1024" height="680"></figure>
         </div>
+        <button class="car-btn prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="car-btn next" aria-label="Next screenshot"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
+      <p class="caption" id="slide-caption"></p>
+      <div class="car-dots" id="slide-dots"></div>
     </div>
   </section>
 
@@ -271,8 +272,8 @@
           <span class="idx">06</span>
           <h3>Jump hosts built in</h3>
           <p>Through a bastion without writing a <code>ProxyJump</code>
-          stanza — pick any saved session as the hop and both the terminal
-          and Files go through it.</p>
+          stanza — pick any saved session as the hop and the whole chain
+          rides one connection, SFTP included.</p>
         </div>
 
         <div class="feature">
@@ -379,7 +380,7 @@
           <p class="pro-cta"><a class="mono-link" href="docs.html#pro">How buying works →</a></p>
           <p class="pro-fine">Subscribe or buy lifetime — App Store purchases
           cover the App Store build. License keys for the
-          direct download: email <a href="mailto:support@macitty.app">support@macitty.app</a>.</p>
+          direct download: coming soon.</p>
         </div>
       </div>
 

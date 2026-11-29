@@ -3,8 +3,7 @@
 MaciTTY is free for everyday use — saved sessions, SSH/SFTP, serial,
 snippets, monitoring, remote editing. Pro lifts the library caps and
 unlocks the extras — subscribe or buy lifetime in the App Store version;
-for the direct download, get a lifetime license key by emailing
-[support@macitty.app](mailto:support@macitty.app).
+a lifetime license for the direct download is coming soon.
 
 ## What Pro unlocks
 
@@ -18,25 +17,24 @@ for the direct download, get a lifetime license key by emailing
 - **Snippet export** — share snippet libraries as files
 
 Plans: monthly, yearly or lifetime on the App Store. A one-time
-lifetime license key for the direct download is available from
-[support@macitty.app](mailto:support@macitty.app).
+lifetime license key for the direct download is **coming soon**.
 
 ## Two versions, two purchase channels
 
 MaciTTY ships two builds: the **direct download** from this site and
 the **Mac App Store** version (sandboxed — a few power features like
-local-shell sessions and local proxy commands stay exclusive to the
+local-shell sessions and agent forwarding stay exclusive to the
 direct download).
 
 A Pro purchase covers one channel: App Store purchases (subscription
 or lifetime) unlock the App Store version; license keys for the
-direct download (from [support@macitty.app](mailto:support@macitty.app)) cover that build. That's an
+direct download are coming soon and will cover that build. That's an
 Apple rule — App Store apps can't unlock features bought elsewhere.
 
 Your data isn't locked in either way:
 
 - If iCloud sync was on in the version you're leaving, open
-  **Settings → iCloud Sync → Restore from iCloud…** in the new install —
+  **Settings → iCloud Sync → Restore from iCloud** in the new install —
   a one-time pull that doesn't require Pro.
 - Saved passwords live in your Mac's Keychain, which both versions
   share.
