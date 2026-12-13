@@ -1,7 +1,7 @@
 # MaciTTY Pro
 
 MaciTTY has a free tier for everyday use — saved sessions, SSH/SFTP, serial,
-snippets, monitoring and remote editing. Pro lifts the library caps and
+snippets, monitoring and remote editing. Pro lifts the library cap and
 unlocks the extras — subscribe or buy lifetime in the App Store version; for
 the direct download, get a lifetime license key by emailing
 [support@macitty.app](mailto:support@macitty.app).
@@ -10,7 +10,6 @@ the direct download, get a lifetime license key by emailing
 
 - **Unlimited saved sessions** — free keeps 12 usable; extras stay
   saved, locked, never deleted
-- **Unlimited connections** — free runs 4 at once
 - **Split view** — two live panes side by side in one window
 - **Sync settings via iCloud** — sessions, folders/tags/notes, Session
   Defaults, snippets, trusted host keys and selected preferences across your

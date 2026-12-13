@@ -72,9 +72,7 @@ Right-clicking a live connection offers **Open in New Pane** and
   the saved profile; **Saved Settings** opens the saved session instead
 
 Run two panes side by side with [split view](terminal.md#split-view) — a
-Pro feature — and jump between them with `⌘]`/`⌘[`; opening a fifth
-connection hits the free tier's
-[concurrent limit](pro.md#what-pro-unlocks).
+Pro feature — and jump between them with `⌘]`/`⌘[`.
 
 ## Importing `~/.ssh/config`
 

@@ -35,9 +35,9 @@ A Pro purchase covers one channel; see
 
 ## Free and Pro
 
-The free tier covers everyday use — 12 saved sessions and 4 connections
-at once, no time limit, no MaciTTY account. [MaciTTY Pro](pro.md) lifts the
-caps and adds split view, iCloud settings sync, iCloud Keychain credential
+The free tier covers everyday use — 12 saved sessions and unlimited
+connections, no time limit, no MaciTTY account. [MaciTTY Pro](pro.md) lifts
+the cap and adds split view, iCloud settings sync, iCloud Keychain credential
 sync, session logging and snippet export.
 Already using MaciTTY before Pro existed? Your install keeps it —
 nothing you have is taken away.
