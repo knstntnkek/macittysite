@@ -66,25 +66,34 @@
     <div class="wrap">
       <article class="doc-body">
         <h1>Privacy policy</h1>
-        <p><em>Last updated: November 2026. The short version: the app
+        <p><em>Last updated: December 2026. The short version: the app
         collects nothing, and this website counts visits with a cookieless,
         no-tracking analytics tool.</em></p>
 
         <h2>The MaciTTY app</h2>
         <p>MaciTTY has <strong>no telemetry, no analytics, no crash
-        reporting and no accounts</strong> — and no servers of ours, so
-        there is nothing to breach and nothing to sell. The app makes
-        network connections only to the servers <em>you</em> connect to.</p>
+        reporting and no MaciTTY accounts</strong> — and no servers of ours,
+        so there is nothing of yours on our side to breach or sell. In normal
+        use the app connects to the servers <em>you</em> choose. Depending on
+        the build and the options you enable, it can also contact Apple for
+        iCloud or StoreKit, and the direct-download build can check this
+        site's update feed.</p>
         <ul>
           <li>Sessions, folders, tags, notes, snippets and settings live in
           the app's local storage on your Mac.</li>
-          <li>Passwords and passphrases live in the macOS Keychain —
-          never in session files.</li>
-          <li>Optional iCloud sync uses <strong>your own private iCloud</strong>
-          (CloudKit); credentials are deliberately never synced, and the
-          feature is off unless you turn it on.</li>
-          <li>Update checks fetch a small feed from this site — the only
-          request the app makes to us. You can turn them off in Settings.</li>
+          <li>Passwords, passphrases and proxy passwords live in the macOS
+          Keychain — never in session files.</li>
+          <li>Optional Pro settings sync uses <strong>your own private
+          iCloud</strong> (CloudKit) for sessions, settings, snippets and
+          trusted host keys. Passwords and private-key contents are not in
+          that layer.</li>
+          <li>A separate optional Pro switch syncs Key Manager keys, saved
+          SSH passwords and managed-key passphrases through <strong>iCloud
+          Keychain</strong>. Keys used only by file path and proxy passwords
+          stay local. Both sync switches are off unless you turn them on.</li>
+          <li>Direct-download update checks fetch a small feed from this
+          site — the only request the app makes to us. You can turn them off
+          in Settings; the App Store version updates through Apple instead.</li>
         </ul>
         <p>The <a href="docs.html#privacy">Privacy &amp; security</a> page in
         the guide covers the app's side in more detail.</p>

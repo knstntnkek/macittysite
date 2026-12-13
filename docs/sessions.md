@@ -14,11 +14,11 @@ grouped in folders, searchable, and one click away from a connection.
 - Right-click a saved session → **Duplicate** to copy it — handy for a second
   host that differs only in address. (`⌘D` is different: it opens a second
   *connection* to the focused live session.)
-- `⌘⇧L` (**File → Saved Sessions**) focuses the library from anywhere.
+- `⌘⇧L` (**File → Saved Sessions**) opens or focuses the library window.
 
-The free tier keeps **12 usable sessions** — anything beyond that stays
-saved, locked, never deleted. [Pro](pro.md) opens every session in the
-library.
+The free tier keeps **12 usable sessions** — ranked by arrival, the newest
+extras stay saved but locked. They are never deleted, and deleting an older
+session frees a slot. [Pro](pro.md) opens every session in the library.
 
 ## Folders
 
@@ -27,12 +27,12 @@ project. Drag a session onto a folder (or onto any session inside it) to move
 it there; drop it on a top-level row to take it out of its folder. Folders
 are listed alphabetically and collapse with a click.
 
-## Default Settings
+## Session Defaults
 
-Every session inherits from the **Default Settings** profile at the top of
-the library. Change a setting there — font size, keepalives, terminal type —
-and it applies to every session that doesn't override it explicitly. This is
-the fastest way to change something "everywhere".
+Every session inherits from the **Session Defaults** profile — the gear row
+at the top of the library. Change a setting there — font size, keepalives,
+terminal type — and it applies to every session that doesn't override it
+explicitly. This is the fastest way to change something "everywhere".
 
 ## Search
 
@@ -49,7 +49,8 @@ tags as you type so they stay consistent.
 Each session also has a private **note** — free text for anything worth
 remembering: who owns the box, why that weird port, the maintenance window.
 
-Both tags and notes [sync with your other Macs](privacy.md#icloud-sync).
+Tags and notes are part of the session data carried by optional
+[iCloud settings sync](privacy.md#icloud-sync).
 
 ![Tags, notes and the suggestion cloud](img/sessions-tags.png)
 
@@ -66,7 +67,7 @@ Right-clicking a live connection offers **Open in New Pane** and
 - **Duplicate Session** (`⌘D`) — a second connection with the same settings
 - **Event Log** — the connection's diagnostic output
 - **Special Command** — send protocol specials (break, signals, …)
-- **Restart Session** — reconnect the session
+- **Restart Session** — reconnect the session with a fresh terminal
 - **Change Settings** — adjust this connection mid-flight without touching
   the saved profile; **Saved Settings** opens the saved session instead
 
@@ -83,7 +84,7 @@ config and turns every concrete `Host` entry into a saved session:
 - `Include`d files are followed
 - `HostName`, `User`, `Port`, `IdentityFile`, `CertificateFile`,
   `ProxyJump`/`ProxyCommand`, `LocalForward`/`RemoteForward`/`DynamicForward`,
-  `SendEnv`/`SetEnv`, `ForwardAgent`, `Compression`, `ServerAliveInterval`,
+  `SendEnv`/`SetEnv`, `ForwardAgent`, `ForwardX11`, `Compression`, `ServerAliveInterval`,
   `TCPKeepAlive`, `AddressFamily`, `RequestTTY`, `RemoteCommand` and the
   GSSAPI options are carried over
 - You get a **preview** first — tick the hosts you want, and directives
@@ -105,8 +106,8 @@ be run on demand from the toolbar instead.
 
 When a connection *drops* — Wi-Fi blip, laptop sleep, server restart —
 MaciTTY retries it automatically with patient, escalating backoff. When it
-comes back, your terminal (scrollback included) and the SFTP pane are
-restored.
+comes back, your terminal scrollback is kept and an ended SFTP connection is
+reopened.
 
 Reconnect only applies to dropped connections: a session you closed, or one
 the remote ended cleanly (`exit`, `logout`), stays closed. It's on by

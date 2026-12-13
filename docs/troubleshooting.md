@@ -18,33 +18,69 @@ restart correctly.
 
 ## iCloud sync isn't syncing
 
-- Confirm you're signed into the same iCloud account on both Macs
-- Check sync is enabled in Settings on **each** Mac — it's opt-in
-- Credentials are intentionally excluded — passwords must be saved once
-  per Mac; that's by design
+First check which switch you mean — **Settings → iCloud Sync** has two
+independent opt-ins:
+
+- **Sync settings via iCloud** — sessions, settings, snippets and trusted
+  host keys through CloudKit
+- **Sync SSH Keys and Saved Secrets** — Key Manager keys, saved SSH passwords
+  and managed-key passphrases through iCloud Keychain
+
+Then check:
+
+- both switches are Pro features and must be enabled on each Mac you expect
+  to sync
+- the Macs use the same Apple Account; sync consent is tied to the account
+  that approved it, and changing accounts disables sync
+- credential sync also needs iCloud Keychain to be enabled and available
+- use **Sync Now** and read the status/error shown under the relevant switch
+
+Even with credential sync on, keys referenced only as arbitrary file paths
+and proxy passwords stay local. Those secrets still need saving once per
+Mac. CloudKit settings sync likewise never carries private-key contents.
+
+## A synced session can't find its private key
+
+A session record can say which managed key it uses, but settings sync does
+not copy the key material. Enable **Sync SSH Keys and Saved Secrets** on the
+Macs involved so the Key Manager key itself is available through iCloud
+Keychain. If the session points at an arbitrary path such as
+`~/.ssh/id_ed25519`, that file is outside the managed-key sync scope — copy
+or import it separately.
 
 ## Serial sessions can't open the port
 
 - The adapter may need a driver (cheap USB-serial chips often do)
-- macOS can ask for permission to access the device — check
+- If macOS asks for permission to access the device, check
   **System Settings → Privacy &amp; Security**
 - Find the exact path with `ls /dev/cu.*` — it changes between plugs
 
 ## A password saved to Keychain isn't being used
 
-Keychain items are per host + user. If the hostname or username changed
-(e.g. IP vs FQDN), the stored item no longer matches — save it again at the
-next prompt.
+Saved login passwords are keyed by protocol, username, host **and port**. If
+any of those changed (for example IP vs. FQDN, or `22` vs. a custom port),
+the stored item no longer matches — save it again at the next prompt. Key
+passphrases are keyed by the exact private-key file path.
+
+## A monitor says it needs a password or host key
+
+Monitoring is non-interactive. It can use a saved Keychain password, an
+unencrypted key, or a key with a saved passphrase, but it cannot stop to ask
+for one. Likewise, an unknown or changed host key is never accepted in the
+background — connect interactively once, answer the host-key prompt, then
+let the monitor retry.
 
 ## Where does MaciTTY keep its data?
 
-- Sessions, Default Settings, known host keys and managed SSH keys:
+- Sessions, Session Defaults, known host keys and managed SSH keys:
   `~/Library/Application Support/MaciTTY/` (in the App Store version, the
-  same folder inside the app's sandbox container)
+  corresponding folder inside the app's sandbox container)
 - Snippets and app preferences: MaciTTY's preferences (`app.macitty.MaciTTY`)
-- Passwords: the login Keychain (open **Keychain Access** to inspect)
+- Passwords, passphrases and proxy passwords: the login Keychain (open
+  **Keychain Access** to inspect)
 - Session logs: wherever you point the log path on the
-  [Logging pane](logging.md)
+  [Logging pane](logging.md); on the App Store build, MaciTTY's own sandboxed
+  logs folder
 
 ## A connection fails or misbehaves
 

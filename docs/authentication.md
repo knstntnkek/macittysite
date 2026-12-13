@@ -6,59 +6,111 @@ MaciTTY supports every common way in:
 
 | Method | What to set |
 |---|---|
-| Password | Type it at the login prompt — you can save it to the Keychain on the spot |
+| Password | Type it at the login prompt — you can save it to the Keychain after the server accepts it |
 | Keyboard-interactive | The server drives a prompt flow (used by OTP/bastion setups) — answered interactively |
-| Public key | Point **Private key file** at your key (`~/.ssh/id_ed25519`, `id_rsa`, …) |
-| ssh-agent | Keys loaded in your agent are offered automatically |
-| Certificates | SSH certificate auth — select the cert alongside the key |
-| Kerberos / GSSAPI | Enterprise SSO — uses your existing Kerberos ticket |
+| Public key | Pick a managed key, or point **Private key file** at a key file (`~/.ssh/id_ed25519`, `id_rsa`, …) |
+| ssh-agent | Keys loaded in your agent are offered automatically — **direct download only** |
+| Certificates | SSH certificate auth — select the certificate alongside the key |
+| Kerberos / GSSAPI | Enterprise SSO using your existing Kerberos ticket — the GSSAPI pane is **direct download only** because the App Store sandbox can't reach the needed system services |
 
 ## Saving passwords to the Keychain
 
 When a server asks for a password, the prompt offers to remember it. Accept,
-and the password is stored in your **login Keychain** — every connection
-after that authenticates without asking. Passwords live in the Keychain, not
-in session files, and are never included in [iCloud sync](privacy.md#icloud-sync).
+and the password is stored in your **login Keychain** once the server accepts
+it — every connection after that authenticates without asking. Passwords live
+in the Keychain, not in session files.
 
 ![Saving a password at the login prompt](img/auth-keychain.png)
 
+Saved secrets can optionally sync through iCloud Keychain — see
+[Credential sync](#credential-sync) below. Without that separate opt-in they
+stay only in the local Keychain.
+
+A saved session's detail header has a **Forget** button. It removes saved
+passwords for that host (including entries saved under a different username
+or port), the passphrase for the session's configured private key, and its
+matching proxy password.
+
 ## Public keys
 
-Set **Private key file** on the Authentication pane to a key in `~/.ssh`
-(or anywhere).
+Set **Private key file** on the Authentication pane. Its menu offers keys from
+the built-in key manager directly, alongside **Choose File…** and key-generation
+or install actions. Keys referenced only as arbitrary file paths remain local
+files; they are not copied into the key manager.
+
 If your key has a passphrase, it's asked for when needed — and can likewise
-be saved to the Keychain. `ssh-agent` is consulted automatically, so keys
-already loaded with `ssh-add` just work.
+be saved to the Keychain. On the direct-download build `ssh-agent` is consulted
+automatically, so keys already loaded with `ssh-add` just work. The App Store
+sandbox hides and disables agent use and agent forwarding.
 
 ## Managing keys
 
-The **SSH Keys** button in the sidebar toolbar opens the key manager —
-generate a pair, import an existing one, and each key gets **Copy public
-key**, **Install on Server**, **Remove from Server**, **Export** and
-**Delete** actions.
+The **SSH Keys** button in the main-window toolbar opens the key manager.
+Generate a pair or import an existing one, and each key gets **Copy Public
+Key**, **Install on Server…**, **Remove from Server…**, **Export…**,
+**Rename…** and **Delete** actions.
 
-- **Generate** — Ed25519 by default; Ed448, ECDSA P-256/P-384/P-521 and
-  RSA 2048/3072/4096. Keys are stored in OpenSSH format, or PuTTY PPK v3 if
-  you pick it
+- **Generate** — ECDSA P-384 by default; Ed25519, ECDSA P-521, RSA 3072 and
+  RSA 4096 are the other choices. Keys are stored in OpenSSH format, or
+  PuTTY PPK v3 if you pick it
 - **Import** — OpenSSH, PuTTY `.ppk` and ssh.com keys, converted into
   MaciTTY's key store; passphrases can be saved to the Keychain like any
-  other secret
+  other managed-key secret
 - **Export** — as an OpenSSH or PPK private key, or an RFC 4716 public key
-- **Install on Server** — logs in normally and appends the public half to
-  `~/.ssh/authorized_keys` (existing keys are kept), and
-  records where each key was installed (verified installs, not a live
-  check); **Remove from Server** takes it back off
-- Managed keys live on this Mac and are never synced — the session
-  editor's **Private key file** field offers them directly, next to
-  **Choose File…** and **Generate…**
+- **Rename** — changes the display name, not the key file; passphrase and
+  old-format warnings are shown on the row
+- **Install on Server** — logs in and appends the public half to
+  `~/.ssh/authorized_keys` (existing keys are kept); **Remove from Server**
+  takes it back off. The manager's "Installed on" line is the recorded
+  install history — evidence of installs the server verified at the time,
+  not a live check
 - Deleting a key that sessions use warns first; those sessions fall back to
-  password login
+  password login. If credential sync is enabled, the warning also tells you
+  that deletion removes the key from every synced device
+
+Older Ed448, ECDSA P-256 and RSA 2048 keys are no longer offered when
+generating new keys, but existing keys in those formats still import,
+convert and authenticate.
+
+## Credential sync
+
+macOS has two separate sync mechanisms, and MaciTTY keeps them separate:
+
+1. **Sync settings via iCloud** (Pro) uses your private CloudKit database for
+   sessions, settings, snippets and trusted host keys. It does **not** carry
+   passwords or private-key contents.
+2. **Sync SSH Keys and Saved Secrets** (Pro) uses **iCloud Keychain** for
+   Key Manager keys, saved SSH login passwords and saved passphrases for
+   managed keys.
+
+Both live in **Settings → iCloud Sync**, are off unless you turn them on, and
+can be enabled independently. The second one requires iCloud Keychain to be
+available on the devices. Keys used only by file path and saved proxy
+passwords are deliberately excluded and stay local.
+
+Because these are Apple's own sync mechanisms, there is no MaciTTY account
+and no MaciTTY server in the middle. See
+[Privacy &amp; security](privacy.md#icloud-sync) for the storage and privacy
+breakdown.
 
 ## Host key verification
 
-First connection to a host shows its key fingerprint for confirmation. Known
-hosts are kept locally; if a server's key *changes* later, MaciTTY warns you
-rather than connecting silently — the standard SSH trust model.
+First connection to a host shows its key fingerprint for confirmation. The
+dialog offers **Cancel**, **Connect Once** and **Accept**:
+
+- **Accept** trusts the key for future connections and records it in Known
+  Hosts
+- **Connect Once** uses it for that connection only and never records it
+- a server key that *changes* later warns instead of connecting silently —
+  the standard SSH trust model
+
+The shield button in the main-window toolbar opens the **Known
+Hosts** pane. It lists trusted host keys, filters longer lists, and can
+forget a host in one click. With iCloud settings sync enabled, trusted host
+keys sync too. Conflicting values from iCloud never overwrite the key already
+trusted locally — the pane marks the conflict, and you resolve it by
+forgetting the host and reconnecting. Per-session pinned host keys
+(**Host keys → Manually configured host keys**) always take precedence.
 
 ![Host key verification on first connect](img/auth-hostkey.png)
 

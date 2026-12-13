@@ -5,10 +5,10 @@
 | Shortcut | Action |
 |---|---|
 | `⌘N` | New session (in the current folder) |
-| `⌘⇧L` | Show saved sessions |
+| `⌘⇧L` | Open/focus the Saved Sessions window |
 | `⌘D` | Duplicate Session — open a second connection to the focused live session |
 | `⌘K` | Focus the sidebar search |
-| `⌘↩` | Connect (or switch to the live terminal) |
+| `⌘↩` | Connect the selected session, or switch to its live terminal |
 
 ## Terminal
 
@@ -34,7 +34,7 @@
 |---|---|
 | `⌃⌘L` | Lock MaciTTY (when app lock is enabled) |
 | `⌘,` | Settings |
-| `⌘Q` | Quit — asks first if sessions are connected |
+| `⌘Q` | Quit — asks first if connections are open |
 
 Plus the usual macOS editing keys in the terminal — `⌘C`/`⌘V` copy/paste,
 `⌘A` select all — and standard shortcuts like `⌘W` and `⌘M` for windows.

@@ -1,6 +1,6 @@
 # Server monitoring
 
-Opt in per server and its live vitals render right in its sidebar row —
+Opt in per SSH server and its live vitals render right in its sidebar row —
 **CPU, memory, disk and load** — without opening a terminal or a separate
 dashboard.
 
@@ -8,32 +8,48 @@ dashboard.
 
 ## Enabling it
 
-Monitoring is off by default. Turn it on in the **Monitoring** card of a
+Monitoring is off by default. Turn it on in the **Monitoring** card of an SSH
 session's settings, or right-click the session → **Enable monitor** — it's a
 per-server opt-in, so you watch the boxes that matter and nothing polls the
-rest. Monitoring logs in on its own, so the session needs a password saved
-in the Keychain or a key.
+rest. Telnet, raw TCP, serial and local-shell sessions aren't monitorable;
+the monitor needs an SSH remote shell.
+
+A monitor logs in non-interactively over its own background SSH connection.
+That means authentication must be hands-off: a saved Keychain password, an
+unencrypted key, or a key whose passphrase is saved. Unknown or changed host
+keys are never auto-accepted — connect interactively once and accept the key
+first. Up to **10** monitors run at once; additional enabled monitors show
+`queued` until a slot frees.
 
 ## What you see
 
 Tick which metrics to show — CPU, memory and disk are on by default, load
 is off:
 
-- **CPU** — current utilisation
+- **CPU** — current utilisation, calculated from successive samples
 - **Memory** — usage of system RAM
 - **Disk** — usage of the **Disk mount** you set (`/` by default)
 - **Load** — system load average
 
-CPU and memory need Linux `/proc` on the server.
+The polling script reads Linux `/proc` counters for CPU, memory and load and
+uses `df` for disk. A server without the expected `/proc` interface shows
+`no /proc`.
 
-Values recolor by severity — green when calm, then **amber** and **red** as
-load climbs — and a health dot flags a server crossing the warn line.
+CPU, memory and disk percentages turn **amber at 75%** and **red at 90%**.
+The row's monitor indicator turns amber when any enabled percentage crosses
+the warn line.
+Other states are spelled out in the row: `connecting…`, `unreachable`,
+`needs saved password`, `host key unknown — connect once`, or `queued`.
 
 ![Monitor settings and the interval picker](img/monitoring-settings.png)
 
 ## Poll interval
 
-**Refresh every** picks how often metrics refresh — 15 s, 30 s, 60 s (the
-default), 2 m or 5 m — snappier polling for a server you're actively
-watching, slower for a fleet. The poll runs over its own background SSH
-connection — no terminal needs to be open, and there's no agent to install.
+**Refresh every** picks how often metrics refresh — **15 s**, **30 s**,
+**60 s** (the default), **2 m** or **5 m** — snappier polling for a server
+you're actively watching, slower for a fleet.
+
+Each monitor is a separate helper running a small shell loop; there's no
+agent to install and no terminal needs to stay open. The monitor deliberately
+clears port forwardings and session logging for its own connection so it can't
+race the real session's listeners or pollute its log.

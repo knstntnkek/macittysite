@@ -1,20 +1,23 @@
 # Snippets
 
 Snippets are saved command texts — the things you type over and over — kept
-one click away in the toolbar popover and manageable in the sidebar.
+one click away in the terminal toolbar and editable without opening a
+connection.
 
 ![The snippets popover](img/snippets-popover.png)
 
 ## Using a snippet
 
-Click **Snippets** in the pane toolbar (or press `⌘⇧V`) to open the popover:
+In a live terminal, click **Snippets** in the pane toolbar (or press `⌘⇧V`)
+to open the popover:
 
 - **Click a row** — inserts the text at the prompt *without* Enter, so you
   can review or complete it first
-- **Run** — sends the text *and* presses Enter
+- **Run** (the play button) — sends the text *and* presses Enter
+- the search field filters by snippet name or command text
 
 If the snippet contains prompt variables, a small sheet collects their
-values first.
+values first. Required variables must be filled before Send enables.
 
 ![The variables sheet](img/snippets-vars.png)
 
@@ -28,24 +31,35 @@ Snippets are templates. Two kinds of placeholders:
 
 **Prompt variables** — asked every time you use the snippet:
 
-- `{{name}}` — required; Run stays disabled until it's filled
+- `{{name}}` — required
 - `{{name?}}` — optional; can be left empty
 
 So `ping -c 4 {{target}}` asks for `target` each time, then sends the line —
-while `whoami` text like `ssh {user}@{host}` fills itself from the session.
+while text like `ssh {user}@{host}` fills itself from the session. Unknown
+single-brace text is passed through literally.
+
+Snippet bodies can span multiple lines. Tabs are sent only when the terminal
+has bracketed paste enabled; multiline snippets whose tabs can't be sent
+safely are refused with an error rather than garbling the command.
 
 ## Managing snippets
 
-The **Snippets** button beside the sidebar search opens the snippets
-manager; add, edit, reorder or delete there. A few **example snippets** ship with the app — they double as a demo
-of the variable syntax and can be deleted like any other.
+The `</>` button beside the sidebar's **Session Defaults** row opens the
+snippets manager. Add, edit, duplicate, reorder or delete there — no
+connection needed. A fresh library is seeded with a few **example snippets**;
+they double as a demo of the variable syntax and can be deleted like any other.
+
+A snippet is either global or scoped to selected saved sessions. Scoped
+snippets appear only when a connection came from one of those sessions;
+quick-connect/ad-hoc connections see the global snippets.
 
 ## Sharing &amp; sync
 
-Snippets **export/import as JSON** — a
-[Pro](pro.md) feature, and a quick way to move a library between
-Macs or share it with a teammate.
+Snippets **import and export as JSON**. Import is free; export is a
+[Pro](pro.md) feature. Both actions are in the ellipsis menu in the popover
+and in the manager.
 
-They also [sync via iCloud](privacy.md#icloud-sync) with the rest of your
-data — another Pro feature — so a snippet saved on one Mac shows up on the
-others.
+With [iCloud settings sync](privacy.md#icloud-sync) enabled — another Pro
+feature — the snippet library syncs as one library. If two Macs edit it
+independently, the newer whole-library write wins rather than merging
+individual snippets.

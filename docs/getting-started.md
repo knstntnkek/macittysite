@@ -3,7 +3,7 @@
 MaciTTY is a native macOS terminal client for SSH, Telnet, Rlogin, raw TCP and
 serial connections. It keeps saved sessions in folders, stores credentials in
 the Keychain, connects in one click, and includes a built-in dual-pane SFTP
-browser — no accounts, no separate apps.
+browser — no MaciTTY account, no separate apps.
 
 ![The MaciTTY main window](img/getting-started-window.png)
 
@@ -11,7 +11,8 @@ browser — no accounts, no separate apps.
 
 - macOS 14 (Sonoma) or later
 - Apple Silicon or Intel — the download is a universal build
-- The app is signed and notarized, so it opens without Gatekeeper warnings
+- The direct download is signed and notarized, so it opens without Gatekeeper
+  warnings
 
 ## Install
 
@@ -25,17 +26,19 @@ Applications.
 brew install --cask knstntnkek/macitty/macitty
 ```
 
-**Mac App Store:** the sandboxed build — the direct download keeps a few
-power features the sandbox forbids (local shell sessions, local proxy
-commands) and its own updater.
+**Mac App Store:** the sandboxed build. The direct download keeps the power
+features the sandbox forbids — local shell sessions, ssh-agent use and agent
+forwarding, X11 forwarding, local proxy commands, authentication plugins and
+the GSSAPI/Kerberos settings — and has its own updater.
 A Pro purchase covers one channel; see
 [Pro &amp; licensing](pro.md#two-versions-two-purchase-channels) for the details.
 
 ## Free and Pro
 
 The free tier covers everyday use — 12 saved sessions and 4 connections
-at once, no time limit, no account. [MaciTTY Pro](pro.md) lifts the caps
-and adds split view, iCloud sync, session logging and snippet export.
+at once, no time limit, no MaciTTY account. [MaciTTY Pro](pro.md) lifts the
+caps and adds split view, iCloud settings sync, iCloud Keychain credential
+sync, session logging and snippet export.
 Already using MaciTTY before Pro existed? Your install keeps it —
 nothing you have is taken away.
 
@@ -43,9 +46,11 @@ nothing you have is taken away.
 
 The fastest way in is the **quick connect** field at the top of the sidebar —
 type a host (`server.example.com`, `user@server.example.com` or
-`user@server.example.com:2222`; an `ssh://` prefix forces SSH), press Return,
-and you're connected. Quick-connect sessions aren't saved; they're for one-off
-hops.
+`user@server.example.com:2222`), press Return, and you're connected. Bracketed
+IPv6 addresses such as `user@[2001:db8::1]:2222` work too. Without a scheme
+the connection uses the protocol in Session Defaults; an `ssh://` prefix
+forces SSH with port 22 unless another port is given. Quick-connect
+sessions aren't saved; they're for one-off hops.
 
 ![Quick connect in the sidebar](img/getting-started-quick-connect.png)
 
@@ -72,15 +77,16 @@ Everything lives in one window:
   connections, search, tags and (optionally) per-server metrics.
 - **Terminal** — live sessions open embedded in the main window; switch
   between them instantly from the sidebar.
-- **Files** — an SFTP browser for the same server (its own SFTP connection,
-  signed in with the session's saved credentials), side by side with
-  your local files. See [File transfer](sftp.md).
+- **Files** — an SFTP browser for the same server. It signs in with the
+  session's settings and saved credentials over its own SFTP connection,
+  shown side by side with your local files. See [File transfer](sftp.md).
 
 ## Updates
 
 The direct download checks for updates on a schedule — **weekly** by
 default. In **MaciTTY → Settings → Updates**, choose the policy (**Check
 only**, the default; **Check and install**; or **Do not check**), the
-frequency (daily / weekly / monthly / never), or trigger a manual check with
-**Check Now**. Installing an update shows its progress and restarts the app
-for you. The App Store version updates through the App Store.
+frequency (**Daily**, **Weekly**, **Monthly** or **Never**), or trigger a
+manual check with **Check Now**. Installing an update shows its progress and
+restarts the app for you. The App Store version updates through the App
+Store.

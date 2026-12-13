@@ -19,8 +19,10 @@ The **SSH** pane carries the less-common protocol options:
 - **Don't start a shell or command at all** — for connections that exist
   only to carry port forwardings
 - **Enable compression** — helps on slow links
-- **Connection sharing** — a second session to the same host reuses the
-  open SSH connection instead of re-authenticating
+- **Share SSH connections when possible** — lets several sessions reuse a
+  compatible open SSH connection instead of re-authenticating; the upstream
+  and downstream sharing switches below it control which side a connection
+  can play
 - **SSH protocol version** — SSH-2 only by default; SSH-1 remains for
   legacy gear (don't treat it as secure)
 
@@ -36,9 +38,9 @@ options are limited to what the protocol supports.
 
 A bare socket to `host:port` — for talking to devices and services that have
 no login protocol at all: serial-over-TCP bridges, debug consoles, MUDs,
-proprietary appliances. For MUDs and other line-at-a-time services, turn on
-**local echo** and **local line editing** on the Terminal pane — there's no
-server to echo your input back.
+proprietary appliances. For MUDs and other line-at-a-time services, force
+**local echo** and **local line editing** on in the Terminal pane — there's
+no server to echo your input back.
 
 ## Serial
 

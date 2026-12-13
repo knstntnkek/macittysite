@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MaciTTY — a native SSH &amp; terminal client for macOS</title>
-<meta name="description" content="MaciTTY is a native macOS terminal client for SSH, Telnet, Rlogin and serial — saved sessions in folders, stored credentials, one-click connect, built-in SFTP and optional iCloud sync. Free for everyday work, Pro for more — no account, no telemetry.">
+<meta name="description" content="MaciTTY is a native macOS terminal client for SSH, Telnet, Rlogin and serial — saved sessions, stored credentials, built-in SFTP and optional sync through your own iCloud and Keychain. Free for everyday work — no MaciTTY account, no telemetry.">
 <meta property="og:title" content="MaciTTY — the SSH client your Mac deserves">
-<meta property="og:description" content="A native macOS terminal client for SSH, Telnet, Rlogin and serial. No telemetry, no accounts — all data stays on your Mac.">
+<meta property="og:description" content="A native macOS terminal client for SSH, Telnet, Rlogin and serial. No telemetry, no MaciTTY account — optional sync uses your own iCloud and Keychain.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://macitty.app/">
 <meta property="og:site_name" content="MaciTTY">
@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="1024">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MaciTTY — the SSH client your Mac deserves">
-<meta name="twitter:description" content="A native macOS terminal client for SSH, Telnet, Rlogin and serial. No telemetry, no accounts — all data stays on your Mac.">
+<meta name="twitter:description" content="A native macOS terminal client for SSH, Telnet, Rlogin and serial. No telemetry, no MaciTTY account — optional sync uses your own iCloud and Keychain.">
 <meta name="twitter:image" content="https://macitty.app/og.png">
 <link rel="canonical" href="https://macitty.app/">
 <script type="application/ld+json">
@@ -27,8 +27,8 @@
   "downloadUrl": "https://macitty.app/MaciTTY-latest.dmg",
   "operatingSystem": "macOS",
   "applicationCategory": "DeveloperApplication",
-  "softwareVersion": "1.2",
-  "description": "A native macOS terminal client for SSH, Telnet, Rlogin and serial — saved sessions in folders, stored credentials, built-in SFTP, server monitoring and optional iCloud sync. Free tier, no telemetry, no accounts.",
+  "softwareVersion": "1.2.2",
+  "description": "A native macOS terminal client for SSH, Telnet, Rlogin and serial — saved sessions in folders, stored credentials, built-in SFTP, server monitoring and optional sync through your own iCloud and Keychain. Free tier, no telemetry, no MaciTTY account.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "author": { "@type": "Organization", "name": "MaciTTY", "url": "https://macitty.app/" }
 }
@@ -110,13 +110,14 @@
   <!-- HERO -->
   <section class="hero">
     <div class="wrap hero-inner">
-      <p class="badge">Native macOS · Free · no telemetry</p>
+      <p class="badge">Native macOS · Free tier · no telemetry</p>
       <h1>The SSH client<br>your Mac deserves.</h1>
       <p class="lede">
         Saved sessions in folders, credentials in your Keychain, one-click
         connect, file transfer built in — a fast, native macOS client for
         SSH, Telnet, Rlogin and serial.
-        <strong>Free for everyday work — no account, no telemetry.</strong>
+        <strong>Free for everyday work. Optional Pro sync uses the iCloud and
+        Keychain you already have — no new account needed.</strong>
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="MaciTTY-latest.dmg" data-goatcounter-click="download-dmg" data-goatcounter-title="DMG download — hero">Download for macOS</a>
@@ -149,8 +150,7 @@
           <p class="pain">“$120 a year — for an SSH client?”</p>
           <p class="fix-lead">A free tier that isn't a demo.</p>
           <p class="fix">12 saved sessions, 4 connections at once, no account,
-          no expiry — and if you want more, Pro is $29.99 once, or
-          $1.49 a month.</p>
+          no expiry — and if you want more, Pro starts at $1.49 a month.</p>
         </div>
 
         <div class="pain-card">
@@ -177,9 +177,10 @@
 
         <div class="pain-card">
           <p class="pain">“Sync my sessions? Only to your cloud, behind your account.”</p>
-          <p class="fix-lead">Your sync, your cloud.</p>
-          <p class="fix">Optional iCloud sync rides your own private iCloud —
-          no account with us, credentials are never synced. A Pro feature.</p>
+          <p class="fix-lead">Your sync, your Apple Account.</p>
+          <p class="fix">Sessions and settings can ride your private iCloud;
+          Managed SSH keys and saved secrets can ride iCloud Keychain. No
+          MaciTTY account, no cloud of ours. A Pro feature.</p>
         </div>
 
       </div>
@@ -221,9 +222,57 @@
       </div>
 
       <div class="feature-grid">
-
         <div class="feature">
           <span class="idx">01</span>
+          <h3>Sync without another account <span class="pro-tag">Pro</span></h3>
+          <p>Optional sync uses the Apple Account already on your Mac. Sessions,
+          settings and trusted host keys ride your private iCloud; a separate
+          opt-in syncs managed keys, saved SSH passwords and managed-key
+          passphrases through iCloud Keychain. No MaciTTY server sits in the middle.</p>
+        </div>
+
+        <div class="feature">
+          <span class="idx">02</span>
+          <h3>Snippets</h3>
+          <p>Save the commands you run over and over — <code>{host}</code>,
+          <code>{user}</code> and prompt-for-value variables included.
+          Paste or Run from the toolbar; sync and JSON export are Pro extras.</p>
+        </div>
+
+        <div class="feature">
+          <span class="idx">03</span>
+          <h3>Jump hosts built in</h3>
+          <p>Through a bastion without writing a <code>ProxyJump</code>
+          stanza — pick any saved session as the hop and both the terminal
+          and Files go through it.</p>
+        </div>
+
+        <div class="feature">
+          <span class="idx">04</span>
+          <h3>Every protocol</h3>
+          <p>Secure SSH connections, plus Telnet, Rlogin, Raw TCP and Serial
+          for network gear, embedded boards and legacy systems — and a local
+          shell when the terminal you need is your own Mac.</p>
+        </div>
+
+        <div class="feature">
+          <span class="idx">05</span>
+          <h3>Session logging <span class="pro-tag">Pro</span></h3>
+          <p>Record printable output, everything, protocol packets or raw
+          data — with timestamped filename placeholders and
+          append/overwrite/ask control.</p>
+        </div>
+
+        <div class="feature">
+          <span class="idx">06</span>
+          <h3>Tags &amp; notes</h3>
+          <p>Tag sessions by what they do — chips show under each host in the
+          sidebar and search matches them. A private note per server keeps
+          the details worth remembering.</p>
+        </div>
+
+        <div class="feature">
+          <span class="idx">07</span>
           <h3>Comes back on its own</h3>
           <p>Dropped connections retry automatically with patient backoff and
           restore the session — terminal scrollback and SFTP pane included.
@@ -231,9 +280,9 @@
         </div>
 
         <div class="feature">
-          <span class="idx">02</span>
+          <span class="idx">08</span>
           <h3>Session manager</h3>
-          <p>Saved sessions in folders, a Default Settings profile everything
+          <p>Saved sessions in folders, a Session Defaults profile everything
           inherits, quick connect and search that matches tags — drag &amp;
           drop to organize, live status in each row, live connections embedded
           in one window with instant switching. Your <code>~/.ssh/config</code>
@@ -242,7 +291,7 @@
         </div>
 
         <div class="feature">
-          <span class="idx">03</span>
+          <span class="idx">09</span>
           <h3>Keys &amp; authentication</h3>
           <p>Every way in: password, keyboard-interactive, public keys,
           ssh-agent, certificates and Kerberos/GSSAPI. A password at the
@@ -252,7 +301,7 @@
         </div>
 
         <div class="feature">
-          <span class="idx">04</span>
+          <span class="idx">10</span>
           <h3>SFTP file browser</h3>
           <p>Local and remote files side by side — drag &amp; drop from
           Finder, right-click menus and a visible history of every
@@ -261,54 +310,23 @@
         </div>
 
         <div class="feature">
-          <span class="idx">05</span>
+          <span class="idx">11</span>
           <h3>Tunnels &amp; proxies</h3>
           <p>Local, remote and dynamic port forwarding in a table, not a
           config file — plus SOCKS/HTTP proxies for corporate networks.</p>
         </div>
 
         <div class="feature">
-          <span class="idx">06</span>
-          <h3>Jump hosts built in</h3>
-          <p>Through a bastion without writing a <code>ProxyJump</code>
-          stanza — pick any saved session as the hop and both the terminal
-          and Files go through it.</p>
-        </div>
-
-        <div class="feature">
-          <span class="idx">07</span>
+          <span class="idx">12</span>
           <h3>Split view <span class="pro-tag">Pro</span></h3>
-          <p>Two terminals side by side — or a terminal and its files —
-          in one window. Per-pane focus, a draggable divider and
+          <p>Two live panes side by side in one window — independent
+          connections, or a duplicated connection with terminal in one pane
+          and Files in the other. Per-pane focus, a draggable divider and
           <code>⌘]</code>/<code>⌘[</code> switching.</p>
         </div>
 
         <div class="feature">
-          <span class="idx">08</span>
-          <h3>Syncs across your Macs <span class="pro-tag">Pro</span></h3>
-          <p>Optional iCloud sync carries your sessions and settings to your
-          other Macs through your own private iCloud — credentials are
-          never synced, so secrets stay in each Mac's Keychain.</p>
-        </div>
-
-        <div class="feature">
-          <span class="idx">09</span>
-          <h3>Every protocol</h3>
-          <p>Secure SSH connections, plus Telnet, Rlogin, Raw TCP and Serial
-          for network gear, embedded boards and legacy systems — and a local
-          shell when the terminal you need is your own Mac.</p>
-        </div>
-
-        <div class="feature">
-          <span class="idx">10</span>
-          <h3>Snippets</h3>
-          <p>Save the commands you run over and over — <code>{host}</code>,
-          <code>{user}</code> and prompt-for-value variables included.
-          Paste or Run from the toolbar; sync and JSON export are Pro extras.</p>
-        </div>
-
-        <div class="feature">
-          <span class="idx">11</span>
+          <span class="idx">13</span>
           <h3>Server monitoring</h3>
           <p>Live CPU, memory, disk and load shown right in each session's
           sidebar row — opt in per server, pick a poll interval from 15&nbsp;seconds
@@ -316,27 +334,12 @@
         </div>
 
         <div class="feature">
-          <span class="idx">12</span>
-          <h3>Session logging <span class="pro-tag">Pro</span></h3>
-          <p>Record printable output, everything, protocol packets or raw
-          data — with timestamped filename placeholders and
-          append/overwrite/ask control.</p>
-        </div>
-
-        <div class="feature">
-          <span class="idx">13</span>
-          <h3>Terminal your way</h3>
-          <p>Colours and palette editor, cursor styles, bells and Dock alerts,
-          keyboard modes, 27 charsets, light/dark/system themes —
-          and four app icons to pick from.</p>
-        </div>
-
-        <div class="feature">
           <span class="idx">14</span>
-          <h3>Tags &amp; notes</h3>
-          <p>Tag sessions by what they do — chips show under each host in the
-          sidebar and search matches them. A private note per server keeps
-          the details worth remembering.</p>
+          <h3>Terminal color schemes</h3>
+          <p>Six ready-made schemes, from Harbor Night to Paper &amp; Ink,
+          plus a full palette editor, cursor styles, bells and Dock alerts,
+          keyboard modes, 26 charsets, light/dark/system themes — and four
+          app icons to pick from.</p>
         </div>
 
       </div>
@@ -373,9 +376,10 @@
           <ul class="pro-list">
             <li>Unlimited sessions and connections</li>
             <li>Split view — two panes, one window</li>
-            <li>iCloud sync, session logging, snippet export</li>
+            <li>iCloud for sessions and settings, iCloud Keychain for credentials</li>
+            <li>Session logging and snippet export</li>
           </ul>
-          <p class="pro-price">$1.49<span>/mo</span> · $14.99<span>/yr</span> · $29.99<span>/lifetime</span></p>
+          <p class="pro-price">App Store: $1.49<span>/mo</span> · $14.99<span>/yr</span> · $29.99<span>/lifetime</span></p>
           <p class="pro-cta"><a class="mono-link" href="docs.html#pro">How buying works →</a></p>
           <p class="pro-fine">Subscribe or buy lifetime — App Store purchases
           cover the App Store build. License keys for the
@@ -383,8 +387,8 @@
         </div>
       </div>
 
-      <p class="pro-note">Already using MaciTTY? Your install keeps Pro free —
-      nothing you use today is taken away.</p>
+      <p class="pro-note">Already had MaciTTY before Pro existed? Your install
+      keeps Pro free — nothing you use today is taken away.</p>
     </div>
   </section>
 
@@ -393,17 +397,17 @@
     <div class="wrap">
       <div class="section-head">
         <h2 class="section-title">Private by design</h2>
-        <p class="section-sub">No accounts, no telemetry, no analytics — and no cloud of ours, because there isn't one.</p>
+        <p class="section-sub">No MaciTTY account, no telemetry, no analytics — and no cloud of ours, because there isn't one.</p>
       </div>
 
       <div class="checklist-card">
         <div class="check-row">
           <svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div><strong>Your data lives on your Mac</strong><span>Sessions, settings and files stay on local disk.</span></div>
+          <div><strong>Your data lives on your Mac</strong><span>Local first — sync only happens when you opt in.</span></div>
         </div>
         <div class="check-row">
           <svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div><strong>Secrets stay in the Keychain</strong><span>Passwords and passphrases behind Touch ID, and one click forgets them all.</span></div>
+          <div><strong>Secrets stay in the Keychain</strong><span>Passwords and passphrases behind Touch ID, and one click forgets a session's saved secrets.</span></div>
         </div>
         <div class="check-row">
           <svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -411,11 +415,11 @@
         </div>
         <div class="check-row">
           <svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div><strong>Sync that's still yours</strong><span>Optional iCloud sync uses your private iCloud; credentials are never included.</span></div>
+          <div><strong>Sync that's still yours</strong><span>Optional sync uses private iCloud for sessions and settings, iCloud Keychain for credentials — never a MaciTTY server.</span></div>
         </div>
         <div class="check-row">
           <svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div><strong>Trust, verified</strong><span>Host-key checks on every new server, one isolated process per session.</span></div>
+          <div><strong>Trust, verified</strong><span>Host-key checks on every new server, a dedicated helper process behind every terminal connection.</span></div>
         </div>
       </div>
     </div>
@@ -442,7 +446,7 @@
         <svg class="cta-cat-svg" viewBox="0 0 40 21" aria-hidden="true"><use href="#pxcat-full"/></svg>
         <a class="btn btn-primary btn-big" href="MaciTTY-latest.dmg" data-goatcounter-click="download-dmg" data-goatcounter-title="DMG download — CTA">Download latest build</a>
       </div>
-      <p class="cta-note">v1.2 · signed and notarized by Apple — open the DMG and drag MaciTTY to Applications. The app checks for updates itself, so you'll always be on the latest build.</p>
+      <p class="cta-note">v1.2.2 · signed and notarized by Apple — open the DMG and drag MaciTTY to Applications. The app checks for updates itself, so you'll always be on the latest build.</p>
       <p class="cta-brew">or install via Homebrew — <code>brew install --cask knstntnkek/macitty/macitty</code></p>
     </div>
   </section>
