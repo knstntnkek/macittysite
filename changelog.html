@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261118-1">
+<link rel="stylesheet" href="style.css?v=20261213-1">
 </head>
 <body>
 
@@ -68,8 +68,36 @@
 
       <div class="release">
         <div class="release-head">
+          <h2>1.2</h2>
+          <span class="release-date">December 2026 · latest</span>
+        </div>
+        <ul class="release-list">
+          <li><strong>SSH credentials in iCloud Keychain</strong> — a
+          separate opt-in syncs Key Manager keys, saved SSH passwords
+          and key passphrases across your devices. Keys used only by
+          file path and proxy passwords stay local.</li>
+          <li><strong>Known hosts, managed and synced</strong> — a
+          dedicated library pane lists trusted SSH server keys, with
+          filtering for long lists and one-click Forget. With iCloud
+          Sync, trusted hosts stay in step across your Macs; conflicts
+          never overwrite local trust, "Connect Once" stays local, and
+          pinned host keys still win.</li>
+          <li><strong>Terminal color schemes</strong> — preview and apply
+          Harbor Night, Phosphor, Pine Camp, Amber CRT, Paper &amp; Ink
+          or Warm Sand in Session Defaults, a saved session or a live
+          terminal; every individual color can still be customized.</li>
+          <li><strong>Updated key generation</strong> — new keys default
+          to ECDSA P-384, alongside Ed25519, ECDSA P-521 and RSA
+          3072/4096. Ed448, ECDSA P-256 and RSA 2048 are no longer
+          offered for new keys, but existing ones still import, convert
+          and authenticate.</li>
+        </ul>
+      </div>
+
+      <div class="release">
+        <div class="release-head">
           <h2>1.1</h2>
-          <span class="release-date">November 2026 · latest</span>
+          <span class="release-date">November 2026</span>
         </div>
         <ul class="release-list">
           <li><strong>SSH Keys manager</strong> — a full key tool built in:
@@ -266,7 +294,7 @@
   </div>
 </footer>
 
-<script src="site.js?v=20261106-3"></script>
+<script src="site.js?v=20261213-1"></script>
 <script data-goatcounter="https://konstantin11.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
