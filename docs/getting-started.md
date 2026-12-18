@@ -25,8 +25,9 @@ Applications.
 brew install --cask knstntnkek/macitty/macitty
 ```
 
-**Mac App Store:** the sandboxed build. The direct download keeps the power
-features the sandbox forbids — local shell sessions, ssh-agent use and agent
+**Mac App Store:** the sandboxed build is coming soon (in App Store review).
+The direct download keeps the power features the sandbox forbids — local
+shell sessions, ssh-agent use and agent
 forwarding, X11 forwarding, local proxy commands, authentication plugins and
 the GSSAPI/Kerberos settings — and has its own updater.
 A Pro purchase covers one channel; see
@@ -88,5 +89,5 @@ default. In **MaciTTY → Settings → Updates**, choose the policy (**Check
 only**, the default; **Check and install**; or **Do not check**), the
 frequency (**Daily**, **Weekly**, **Monthly** or **Never**), or trigger a
 manual check with **Check Now**. Installing an update shows its progress and
-restarts the app for you. The App Store version updates through the App
-Store.
+restarts the app for you. The App Store version is coming soon (in App Store
+review) and will update through the App Store once published.

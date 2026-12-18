@@ -100,8 +100,9 @@ private details before posting it publicly.
   **Settings → MaciTTY Pro → License key** and click **Unlock**; keys
   unlock the website/Homebrew build only. If it still won't activate,
   email the same address.
-- App Store version: use **Restore Purchases** in the paywall or in
-  Settings — purchases are Apple's, and can't unlock the direct download.
+- App Store version: coming soon (in App Store review). Once published, use
+  **Restore Purchases** in the paywall or in Settings — purchases are Apple's
+  and can't unlock the direct download.
 - Purchase questions and channel mix-ups:
   [support@macitty.app](mailto:support@macitty.app); see
   [Pro &amp; licensing](pro.md).
