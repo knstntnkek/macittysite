@@ -7,7 +7,7 @@ grouped in folders, searchable, and one click away from a connection.
 
 ## Saving sessions
 
-- `⌘N`, **File → New Session** or the sidebar's **+** button creates a session
+- `⌘N`, **File → New Session** or **+ → New Session** in the sidebar creates a session
   in the current folder and opens its settings.
 - Sessions are edited in place — select one in the sidebar to see every
   setting it carries.
@@ -57,9 +57,9 @@ Tags and notes are part of the session data carried by optional
 ## Live connections
 
 Connected sessions show live in the sidebar. Clicking one switches to its
-terminal instantly; the sidebar row also carries a status indicator, a
-close control and — when [monitoring](monitoring.md) is enabled — live
-CPU/memory/disk/load metrics.
+terminal instantly. The connection row has a status indicator and a close
+control. When [monitoring](monitoring.md) is enabled, metrics appear on the
+saved session's row, even without a terminal connection.
 
 Right-clicking a live connection offers **Open in New Pane** and
 **Disconnect**. The **Session** menu in the pane toolbar carries the rest:
@@ -77,14 +77,15 @@ Pro feature — and jump between them with `⌘]`/`⌘[`.
 ## Importing `~/.ssh/config`
 
 The sidebar's **+** menu → **Import from SSH Config…** reads your OpenSSH
-config and turns every concrete `Host` entry into a saved session:
+config and previews concrete `Host` entries for import:
 
 - `Include`d files are followed
 - `HostName`, `User`, `Port`, `IdentityFile`, `CertificateFile`,
   `ProxyJump`/`ProxyCommand`, `LocalForward`/`RemoteForward`/`DynamicForward`,
   `SendEnv`/`SetEnv`, `ForwardAgent`, `ForwardX11`, `Compression`, `ServerAliveInterval`,
-  `TCPKeepAlive`, `AddressFamily`, `RequestTTY`, `RemoteCommand` and the
-  GSSAPI options are carried over
+  `TCPKeepAlive`, `AddressFamily`, `RequestTTY`, `RemoteCommand`,
+  `GSSAPIAuthentication` and `GSSAPIDelegateCredentials` are mapped to session
+  settings where supported. Only the first `ProxyJump` hop is used
 - You get a **preview** first — tick the hosts you want, and directives
   MaciTTY can't map are listed per host; nothing is written until you confirm
 - Imported sessions land in an **Imported SSH Config** folder
@@ -95,8 +96,8 @@ config and turns every concrete `Host` entry into a saved session:
 
 ## Run a command on connect
 
-The Session pane's **Command to run after connecting** sends a command as
-soon as the session opens — `cd /srv/app`, `tail -f app.log`, a jump to
+In **General → Session**, **Command to run after connecting** sends a command
+after the terminal's initial output settles — `cd /srv/app`, `tail -f app.log`, a jump to
 your working directory. For longer sequences, [snippets](snippets.md) can
 be run on demand from the toolbar instead.
 
@@ -110,4 +111,4 @@ reopened.
 Reconnect only applies to dropped connections: a session you closed, or one
 the remote ended cleanly (`exit`, `logout`), stays closed. It's on by
 default and can be switched off per session with **Auto-reconnect on
-connection loss** on the Session pane.
+connection loss** in **General → Session**. It doesn't apply to local shells.

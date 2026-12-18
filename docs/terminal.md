@@ -70,8 +70,8 @@ bell that fires too often is temporarily silenced.
 
 - **Keyboard modes** — Backspace, Home/End, function-key, cursor-key and
   keypad modes for applications that distinguish them
-- **Option as Meta** — on by default; makes the Option key send an ESC prefix
-- **Character sets** — **26 charsets**: UTF-8 plus the legacy encodings
+- **Option key acts as Meta (ESC prefix)** — on by default
+- **Translation → Remote character set** — **26 choices**: UTF-8 (the default) plus legacy encodings
   for gear and systems that predate Unicode
 
 ## App icon

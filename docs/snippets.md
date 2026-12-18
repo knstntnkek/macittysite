@@ -38,9 +38,9 @@ So `ping -c 4 {{target}}` asks for `target` each time, then sends the line —
 while text like `ssh {user}@{host}` fills itself from the session. Unknown
 single-brace text is passed through literally.
 
-Snippet bodies can span multiple lines. Tabs are sent only when the terminal
-has bracketed paste enabled; multiline snippets whose tabs can't be sent
-safely are refused with an error rather than garbling the command.
+Snippet bodies can span multiple lines. Snippets containing tabs must be
+single-line and require bracketed paste in the terminal. Otherwise
+MaciTTY rejects them instead of sending the tabs as keystrokes.
 
 ## Managing snippets
 

@@ -2,21 +2,23 @@
 
 A non-local connection can switch from **Terminal** to **Files** in the pane
 toolbar. Files is a dual-pane SFTP browser in the same window — no second app.
-It is hidden for local-shell sessions.
+It is hidden for local-shell sessions. SFTP uses SSH regardless of the
+terminal protocol, so the configured host and port must accept SSH.
 
 Files does not reuse the terminal's channel: it starts a second
 `macitty-session` helper in SFTP mode, using the session's target, jump/proxy
-settings and saved credentials. A saved password or key signs it in without
-asking; if nothing suitable is saved, you're prompted again. When a dropped
-terminal connection [reconnects](sessions.md#automatic-reconnect), an ended
-Files connection is reopened with it.
+settings and saved credentials. If SFTP needs a matching saved password or
+passphrase, it can fill it once credentials are unlocked. If nothing suitable
+is saved, you're prompted again. When a dropped terminal connection
+[reconnects](sessions.md#automatic-reconnect), an ended Files connection is
+reopened with it.
 
 ![The dual-pane file browser](img/sftp-panes.png)
 
 ## Getting around
 
 - Local files on one side, remote on the other; below a narrow width the two
-  panes collapse into one listing with a **Local/Remote** toggle
+  panes collapse into one listing with a **Local** / **Remote** toggle
 - **Editable path fields** on both panes — type or paste a path to jump
 - `..` rows at the top of each listing to walk up
 - **Hidden files** toggle per pane
@@ -39,12 +41,14 @@ Files connection is reopened with it.
 
 Open a remote file and it downloads to a temp copy in your default local
 editor, or pick **Open With…** for another registered editor. Every save
-uploads it back automatically. Files over 50 MB ask first, because every save
-uploads the whole file.
+uploads it back automatically unless there is a conflict. Double-clicking
+or choosing **Open in Editor** for a file over 50 MiB asks for confirmation
+first, because an upload sends the whole file.
 
 If the file changed on the server in the meantime, MaciTTY detects the
 **conflict** instead of silently clobbering the remote version. The choices
-are **Upload Anyway**, **Reload Remote** and **Keep Both**.
+are **Upload Anyway**, **Keep Both**, and **Stop Editing**. **Reload Remote**
+is also offered if the remote file can be read.
 
 ![The conflict prompt on remote edit](img/sftp-conflict.png)
 
@@ -52,8 +56,8 @@ are **Upload Anyway**, **Reload Remote** and **Keep Both**.
 
 A collapsible **history** strip at the bottom of the Files tab lists transfers
 and file operations — copy, move, delete, rename, mkdir, create, edit — with
-progress, result and time. Finished rows can be cleared; running work stays
-visible and cancellable.
+progress, result and time. After 100 entries, older finished rows are
+dropped first. You can clear finished rows or cancel running transfers.
 
 ![The operation history strip](img/sftp-history.png)
 
