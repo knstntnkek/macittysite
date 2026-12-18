@@ -23,10 +23,12 @@ The two sync switches are independent; enabling one does not enable the
 other. See [Privacy &amp; security](privacy.md#icloud-sync) for exactly what
 each carries.
 
-App Store plans: **$1.49 monthly**, **$14.99 yearly** or **$29.99 lifetime**.
+App Store plans: **monthly**, **yearly** or **lifetime**. The purchase
+screen shows the price for your storefront.
 A one-time lifetime license key for the direct download is available from
-[support@macitty.app](mailto:support@macitty.app). Existing pre-Pro installs
-are grandfathered and keep Pro.
+[support@macitty.app](mailto:support@macitty.app). The direct-download
+build grants Pro the first time it checks eligibility if the installation
+already has saved sessions.
 
 ## Two versions, two purchase channels
 
@@ -42,13 +44,13 @@ MaciTTY ships two builds:
 A Pro purchase covers one channel: App Store purchases (subscription or
 lifetime) unlock the App Store version; license keys for the direct download
 (from [support@macitty.app](mailto:support@macitty.app)) cover that build.
-That's an Apple rule — App Store apps can't unlock features bought elsewhere.
 
 Your data isn't locked in either way:
 
-- If iCloud settings sync was on in the version you're leaving, open
-  **Settings → iCloud Sync → Restore from iCloud…** in the new install — a
-  one-time pull that doesn't require Pro and doesn't turn ongoing sync on.
+- If the version you're leaving synced settings to iCloud, open
+  **Settings → iCloud Sync → Restore from iCloud…** in the new install
+  while **Sync settings via iCloud** is off. This one-time pull doesn't
+  require Pro or turn ongoing sync on.
 - Saved passwords live in your Mac's Keychain, which both versions share.
   For managed keys and passphrases, enable the separate iCloud Keychain
   credential sync before moving, or move/export them yourself.

@@ -13,7 +13,7 @@ compliance trails, or just remembering what a command did.
 
 | Mode | Records |
 |---|---|
-| Printable output | The printable text as it appeared on screen |
+| Printable output | Output with escape sequences and most control characters removed |
 | All session output | Everything the remote sent, including control sequences |
 | SSH packets | Protocol-level packet trace — for debugging SSH itself |
 | SSH packets and raw data | The packet trace plus the raw byte stream |
@@ -30,7 +30,8 @@ as `HHMMSS` — e.g. `~/Logs/&H-&Y&M&D-&T.log` — or a shared one
 `&&` for a literal ampersand.
 
 In the direct-download build, relative paths start in your home folder. In
-the App Store build the sandbox forces logs into MaciTTY's own logs folder;
+the App Store build MaciTTY keeps only the filename and writes it to its
+sandboxed Application Support folder under `MaciTTY/logs/`;
 the pane shows an **Open Logs Folder** button.
 
 ## Existing files
@@ -41,9 +42,9 @@ When a log filename already exists, choose what happens:
 - **Always overwrite it** — fresh file every session
 - **Always append to the end of it** — keep one continuous log per name
 
-The pane can also flush the log frequently (on by default), include a header
-(on by default), omit known password fields from SSH packet logs (on by
-default), or omit session data.
+**Flush log file frequently**, **Include header** and **Omit known password
+fields** are on by default. **Omit session data** is off by default. The omit
+options apply to SSH packet logging, not to the terminal transcript.
 
 > **Tip** — logging is per session (or via
 > [Session Defaults](sessions.md#session-defaults), for everything). Point

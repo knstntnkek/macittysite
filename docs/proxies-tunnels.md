@@ -31,8 +31,8 @@ The Proxy pane's **Proxy type** setting:
 | SSH to proxy and execute a command | SSH proxy running a command |
 | SSH to proxy and invoke a subsystem | SSH proxy running a subsystem |
 
-The pane also has proxy host/port, an **exclude list** for hosts that should
-bypass the proxy, DNS-at-proxy-end control, and the username/command fields the
+The pane also has proxy host/port, **Exclude hosts/IPs** for hosts that should
+bypass the proxy, **Do DNS name lookup at proxy end**, and the username/command fields the
 chosen type needs. Proxy passwords can be saved in the Keychain, but they stay
 local even when [iCloud Keychain credential sync](authentication.md#credential-sync)
 is enabled.
@@ -68,6 +68,6 @@ Each lives on its own settings pane:
   sandbox can't reach the required Kerberos services.
 
 Two keepalive kinds keep idle connections alive through NATs and firewalls:
-**Seconds between keepalives** on the Session pane (in-band pings on a
-schedule) and **TCP keepalives** on the Connection pane (below the
-protocol).
+**Seconds between keepalives (0 to turn off)** in the **Session** card on
+**General** (60 seconds by default), and **Enable TCP keepalives** on the
+**Connection** pane (on by default).

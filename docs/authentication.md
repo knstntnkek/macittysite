@@ -6,24 +6,25 @@ MaciTTY supports every common way in:
 
 | Method | What to set |
 |---|---|
-| Password | Type it at the login prompt — you can save it to the Keychain after the server accepts it |
+| Password | Type it at the login prompt. For SSH-2, choose **Save to Keychain (Touch ID)** on an eligible prompt to save the password once the server accepts it |
 | Keyboard-interactive | The server drives a prompt flow (used by OTP/bastion setups) — answered interactively |
 | Public key | Pick a managed key, or point **Private key file** at a key file (`~/.ssh/id_ed25519`, `id_rsa`, …) |
 | ssh-agent | Keys loaded in your agent are offered automatically — **direct download only** |
-| Certificates | SSH certificate auth — select the certificate alongside the key |
+| Certificates | SSH certificate auth — set **Certificate to use with the private key** alongside the key |
 | Kerberos / GSSAPI | Enterprise SSO using your existing Kerberos ticket — the GSSAPI pane is **direct download only** because the App Store sandbox can't reach the needed system services |
 
 ## Saving passwords to the Keychain
 
-When a server asks for a password, the prompt offers to remember it. Accept,
-and the password is stored in your **login Keychain** once the server accepts
-it — every connection after that authenticates without asking. Passwords live
-in the Keychain, not in session files.
+For an eligible SSH-2 password prompt, select **Save to Keychain (Touch ID)**.
+MaciTTY saves the password in your **login Keychain** only after the server
+accepts it. On later connections, MaciTTY can fill a matching password after
+you unlock saved credentials with Touch ID or your Mac login password.
+Passwords live in the Keychain, not in session files.
 
 ![Saving a password at the login prompt](img/auth-keychain.png)
 
 Saved secrets can optionally sync through iCloud Keychain — see
-[Credential sync](#credential-sync) below. Without that separate opt-in they
+[Credential sync](authentication.md#credential-sync) below. Without that separate opt-in they
 stay only in the local Keychain.
 
 A saved session's detail header has a **Forget** button. It removes saved
@@ -59,8 +60,8 @@ Key**, **Install on Server…**, **Remove from Server…**, **Export…**,
 - **Export** — as an OpenSSH or PPK private key, or an RFC 4716 public key
 - **Rename** — changes the display name, not the key file; passphrase and
   old-format warnings are shown on the row
-- **Install on Server** — logs in and appends the public half to
-  `~/.ssh/authorized_keys` (existing keys are kept); **Remove from Server**
+- **Install on Server…** — logs in and appends the public half to
+  `~/.ssh/authorized_keys` (existing keys are kept); **Remove from Server…**
   takes it back off. The manager's "Installed on" line is the recorded
   install history — evidence of installs the server verified at the time,
   not a live check
@@ -84,9 +85,10 @@ macOS has two separate sync mechanisms, and MaciTTY keeps them separate:
    managed keys.
 
 Both live in **Settings → iCloud Sync**, are off unless you turn them on, and
-can be enabled independently. The second one requires iCloud Keychain to be
-available on the devices. Keys used only by file path and saved proxy
-passwords are deliberately excluded and stay local.
+can be enabled independently. The second switch is shown only when the
+build supports credential sync and requires iCloud Keychain to be available
+on the devices. Keys used only by file path and saved proxy passwords stay
+local.
 
 Because these are Apple's own sync mechanisms, there is no MaciTTY account
 and no MaciTTY server in the middle. See
@@ -95,7 +97,7 @@ breakdown.
 
 ## Host key verification
 
-First connection to a host shows its key fingerprint for confirmation. The
+When an SSH host key is unknown, MaciTTY shows its fingerprint for confirmation. The
 dialog offers **Cancel**, **Connect Once** and **Accept**:
 
 - **Accept** trusts the key for future connections and records it in Known
@@ -116,7 +118,7 @@ forgetting the host and reconnecting. Per-session pinned host keys
 
 ## Keyboard-interactive &amp; multi-step logins
 
-Bastion and OTP flows ("password, then code, then second password") run as
-keyboard-interactive prompts — MaciTTY shows them in the terminal exactly as
-the server sends them, and prompted passwords can be saved to the Keychain
-like any other.
+MaciTTY displays server-supplied keyboard-interactive questions in an
+authentication dialog. A single hidden field labelled **Password** or
+**Password:** may be eligible for Keychain storage. Multi-field challenges
+and other prompts such as one-time codes must be answered interactively.

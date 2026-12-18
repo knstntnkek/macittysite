@@ -8,18 +8,19 @@ dashboard.
 
 ## Enabling it
 
-Monitoring is off by default. Turn it on in the **Monitoring** card of an SSH
-session's settings, or right-click the session → **Enable monitor** — it's a
-per-server opt-in, so you watch the boxes that matter and nothing polls the
-rest. Telnet, raw TCP, serial and local-shell sessions aren't monitorable;
-the monitor needs an SSH remote shell.
+Monitoring is off by default. In a saved SSH session's settings, open
+**Monitoring** and turn on **Monitor this server**, or right-click the saved
+session and choose **Enable monitor**. The monitor needs an SSH remote shell;
+it does not support Telnet, Rlogin, raw TCP, serial or local shells.
 
 A monitor logs in non-interactively over its own background SSH connection.
 That means authentication must be hands-off: a saved Keychain password, an
-unencrypted key, or a key whose passphrase is saved. Unknown or changed host
-keys are never auto-accepted — connect interactively once and accept the key
-first. Up to **10** monitors run at once; additional enabled monitors show
-`queued` until a slot frees.
+unencrypted key, or a key whose passphrase is saved. On the direct download,
+ssh-agent can also authenticate if it needs no interaction. Using a saved
+Keychain secret may require unlocking saved credentials. Unknown or changed
+host keys are never auto-accepted — verify and accept the key in an
+interactive connection first. Up to **10** monitors run at once; additional
+enabled monitors show `queued` until a slot frees.
 
 ## What you see
 

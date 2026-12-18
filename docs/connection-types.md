@@ -1,7 +1,7 @@
 # Connection types
 
-Each session's **Session** pane chooses the protocol and the target.
-Connection types are set per session — pick one when creating it.
+Set **Connection type** and the target in the **Session** card on
+**General** in the saved-session editor.
 
 ![The Session settings pane](img/connection-pane.png)
 
@@ -36,11 +36,11 @@ options are limited to what the protocol supports.
 
 ## Raw TCP
 
-A bare socket to `host:port` — for talking to devices and services that have
+A bare socket to `host:port` (choose **Raw**) — for talking to devices and services that have
 no login protocol at all: serial-over-TCP bridges, debug consoles, MUDs,
 proprietary appliances. For MUDs and other line-at-a-time services, force
-**local echo** and **local line editing** on in the Terminal pane — there's
-no server to echo your input back.
+**Local echo** and **Local line editing** on in the **Terminal** pane if
+the server doesn't echo your input back.
 
 ## Serial
 
@@ -53,10 +53,10 @@ Settings on the **Serial** pane:
 |---|---|
 | Serial line | Pick the port from the list — typically `/dev/cu.usbserial*` or `/dev/cu.usbmodem*` for USB adapters |
 | Speed (baud) | `9600` by default; common values `9600`–`115200` |
-| Data bits | Usually `8` |
-| Stop bits | `1`, `1.5` or `2` — usually `1` |
-| Parity | None / odd / even / mark / space — match the device |
-| Flow control | None / XON-XOFF (default) / RTS-CTS / DSR-DTR |
+| Data bits | `8` by default |
+| Stop bits | `1` (default), `1.5` or `2` |
+| Parity | None (default) / Odd / Even / Mark / Space |
+| Flow control | None / XON/XOFF (default) / RTS/CTS / DSR/DTR |
 
 > **Tip** — plug in the adapter, then run `ls /dev/cu.*` in a shell to find
 > the exact device name before creating the session.
@@ -71,7 +71,7 @@ same sidebar, same settings model, no host required.
 - **Shell** — defaults to your `$SHELL` (falling back to `/bin/zsh`, run as
   a login shell)
 - **Start directory** — defaults to your home folder
-- **Command to run after connecting** (Session pane) — typed into the shell
+- **Command to run after connecting** (Session card on General) — typed into the shell
   once it's up, e.g. `cd ~/project`
 
 Local sessions don't [auto-reconnect](sessions.md#automatic-reconnect) — a

@@ -3,18 +3,17 @@
 ## The app won't open / "damaged" warnings
 
 MaciTTY is signed and notarized — a fresh download should open normally.
-If Finder refuses: re-download the DMG (a corrupted download is the usual
-cause), or install via `brew install --cask knstntnkek/macitty/macitty`.
+If Finder refuses, re-download the DMG or install via
+`brew install --cask knstntnkek/macitty/macitty`.
 
 If `brew` complains the tap is untrusted, run
 `brew trust knstntnkek/macitty` first, then install again.
 
 ## The updater says it will restart, but doesn't
 
-A bug in versions **0.8 and 0.8.1** can leave the app running instead of
-restarting into the update. If you're on one of those, install the latest
-version manually once (DMG or `brew upgrade`) — updates *from* 0.8.2 onward
-restart correctly.
+If the direct-download updater doesn't finish, install the
+[latest build](../index.html#download) manually. If you installed with
+Homebrew, use `brew upgrade --cask knstntnkek/macitty/macitty`.
 
 ## iCloud sync isn't syncing
 
@@ -32,7 +31,8 @@ Then check:
   to sync
 - the Macs use the same Apple Account; sync consent is tied to the account
   that approved it, and changing accounts disables sync
-- credential sync also needs iCloud Keychain to be enabled and available
+- credential sync needs iCloud Keychain to be enabled and available; the
+  switch is hidden in builds without the required Keychain entitlement
 - use **Sync Now** and read the status/error shown under the relevant switch
 
 Even with credential sync on, keys referenced only as arbitrary file paths
@@ -53,7 +53,7 @@ or import it separately.
 - The adapter may need a driver (cheap USB-serial chips often do)
 - If macOS asks for permission to access the device, check
   **System Settings → Privacy &amp; Security**
-- Find the exact path with `ls /dev/cu.*` — it changes between plugs
+- Find the exact path with `ls /dev/cu.*` — it can change when you reconnect the device
 
 ## A password saved to Keychain isn't being used
 
@@ -64,30 +64,34 @@ passphrases are keyed by the exact private-key file path.
 
 ## A monitor says it needs a password or host key
 
-Monitoring is non-interactive. It can use a saved Keychain password, an
-unencrypted key, or a key with a saved passphrase, but it cannot stop to ask
-for one. Likewise, an unknown or changed host key is never accepted in the
-background — connect interactively once, answer the host-key prompt, then
-let the monitor retry.
+The monitor can't ask for server credentials. It can use a saved Keychain
+password, an unencrypted key, a key with a saved passphrase, or (in the
+direct-download build) ssh-agent if the agent needs no interaction.
+An unknown or changed host key is never accepted in the background —
+connect interactively and verify and accept the host key, then let the
+monitor retry.
 
 ## Where does MaciTTY keep its data?
 
-- Sessions, Session Defaults, known host keys and managed SSH keys:
-  `~/Library/Application Support/MaciTTY/` (in the App Store version, the
-  corresponding folder inside the app's sandbox container)
+- The application data root is `~/Library/Application Support/MaciTTY/` in
+  the direct download, or
+  `~/Library/Containers/app.macitty.MaciTTY/Data/Library/Application Support/MaciTTY/`
+  in the App Store build. It contains `sessions/`, `default-settings.json`,
+  `putty/sshhostkeys` and the Key Manager's `keyfiles/`
 - Snippets and app preferences: MaciTTY's preferences (`app.macitty.MaciTTY`)
 - Passwords, passphrases and proxy passwords: the login Keychain (open
   **Keychain Access** to inspect)
 - Session logs: wherever you point the log path on the
   [Logging pane](logging.md); on the App Store build, MaciTTY's own sandboxed
-  logs folder
+  `logs/` folder under that data root
 
 ## A connection fails or misbehaves
 
 Open the pane toolbar's **Session** menu → **Event Log**. It records each step of
 the connection — proxy negotiation, auth method attempts, key exchange —
 and usually names the failure directly. Include it when
-[reporting a bug](#report-a-bug-or-request-a-feature).
+[reporting a bug](troubleshooting.md#report-a-bug-or-request-a-feature). Remove
+private details before posting it publicly.
 
 ## A license key won't activate / Pro isn't recognized
 
