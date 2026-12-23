@@ -474,6 +474,8 @@ svg.logo-cat, svg.hero-cat, svg.cta-cat-svg { shape-rendering: crispEdges; }
 .footer-nav a { color: var(--mono-dim); font-size: 13px; white-space: nowrap; }
 .footer-nav a:hover { color: var(--text); text-decoration: none; }
 .footer-note { margin: 0; }
+.footer-note a { color: inherit; text-decoration: underline; }
+.footer-note a:hover { color: var(--text); }
 
 /* ---------- changelog ---------- */
 .release {

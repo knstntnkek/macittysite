@@ -2,8 +2,7 @@
 
 A native macOS terminal client for SSH, Telnet, Rlogin and serial connections —
 saved sessions, key management, tunnels and SFTP file transfer in a modern
-Mac app. No MaciTTY account or app telemetry. Data stays on your Mac unless
-you opt in to Pro sync through your own iCloud or iCloud Keychain.
+Mac app. All data stays on your Mac: no accounts, no cloud sync, no telemetry.
 
 - Universal build for Apple Silicon and Intel, macOS 14+
 - Signed and notarized
