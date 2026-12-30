@@ -106,7 +106,10 @@ svg.logo-cat, svg.hero-cat, svg.cta-cat-svg { shape-rendering: crispEdges; }
   margin: 0 auto 30px;
 }
 .lede strong { color: var(--text); font-weight: 700; display: block; }
-.hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.store-badge { display: inline-block; vertical-align: middle; }
+.store-badge img { display: block; width: 180px; height: 60px; object-fit: contain; }
+.mac-download { margin-top: 36px; }
+.hero-actions { display: flex; align-items: center; gap: 16px; justify-content: center; flex-wrap: wrap; }
 .btn {
   display: inline-block;
   padding: 16px 30px;

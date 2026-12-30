@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MaciTTY — a native SSH &amp; terminal client for macOS</title>
-<meta name="description" content="MaciTTY is a native macOS terminal client for SSH, Telnet, Rlogin and serial — saved sessions, stored credentials, built-in SFTP and optional sync through your own iCloud and Keychain. Free for everyday work — no MaciTTY account, no telemetry.">
-<meta property="og:title" content="MaciTTY — the SSH client your Mac deserves">
-<meta property="og:description" content="A native macOS terminal client for SSH, Telnet, Rlogin and serial. No telemetry, no MaciTTY account — optional sync uses your own iCloud and Keychain.">
+<title>MaciTTY — SSH client for Mac, iPhone and iPad</title>
+<meta name="description" content="Organize SSH sessions and connect to your servers on Mac, iPhone and iPad. Optional Pro sync uses iCloud and iCloud Keychain.">
+<meta property="og:title" content="MaciTTY — SSH client for Mac, iPhone and iPad">
+<meta property="og:description" content="Organize SSH sessions and connect to your servers on Mac, iPhone and iPad. Optional Pro sync uses iCloud and iCloud Keychain.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://macitty.app/">
 <meta property="og:site_name" content="MaciTTY">
@@ -14,8 +14,8 @@
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="1024">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MaciTTY — the SSH client your Mac deserves">
-<meta name="twitter:description" content="A native macOS terminal client for SSH, Telnet, Rlogin and serial. No telemetry, no MaciTTY account — optional sync uses your own iCloud and Keychain.">
+<meta name="twitter:title" content="MaciTTY — SSH client for Mac, iPhone and iPad">
+<meta name="twitter:description" content="Organize SSH sessions and connect to your servers on Mac, iPhone and iPad. Optional Pro sync uses iCloud and iCloud Keychain.">
 <meta name="twitter:image" content="https://macitty.app/og.png">
 <link rel="canonical" href="https://macitty.app/">
 <script type="application/ld+json">
@@ -33,12 +33,23 @@
   "author": { "@type": "Organization", "name": "MaciTTY", "url": "https://macitty.app/" }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "MaciTTY",
+  "downloadUrl": "https://apps.apple.com/us/app/macitty-ssh-client/id6833646872",
+  "operatingSystem": ["iOS 16+", "iPadOS 16+"],
+  "applicationCategory": "DeveloperApplication",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261223-1">
+<link rel="stylesheet" href="style.css?v=20261230-1">
 </head>
 <body>
 
@@ -110,20 +121,21 @@
   <!-- HERO -->
   <section class="hero">
     <div class="wrap hero-inner">
-      <p class="badge">Native macOS · Free tier · no telemetry</p>
-      <h1>The SSH client<br>your Mac deserves.</h1>
+      <p class="badge">Now on iPhone and iPad</p>
+      <h1>SSH on Mac,<br>iPhone and iPad</h1>
       <p class="lede">
-        Saved sessions in folders, credentials in your Keychain, one-click
-        connect, file transfer built in — a fast, native macOS client for
-        SSH, Telnet, Rlogin and serial.
-        <strong>Free for everyday work. Optional Pro sync uses the iCloud and
-        Keychain you already have — no new account needed.</strong>
+        Organize servers in folders, store credentials in Keychain and
+        switch between live SSH connections. With Pro, sync sessions and
+        settings across your devices through iCloud.
+        <strong>Free tier included. No MaciTTY account required.</strong>
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="MaciTTY-latest.dmg" data-goatcounter-click="download-dmg" data-goatcounter-title="DMG download — hero">Download for macOS</a>
-        <a class="btn btn-ghost" href="#screenshots">See it in action</a>
+        <a class="store-badge" href="https://apps.apple.com/us/app/macitty-ssh-client/id6833646872?itscg=30200&amp;itsct=apps_box_badge&amp;mttnsubad=6833646872" data-goatcounter-click="download-app-store" data-goatcounter-title="App Store — hero">
+          <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1798243200" alt="Download on the App Store for iPhone and iPad" width="246" height="82">
+        </a>
       </div>
-      <p class="hero-note">Universal build — Apple&nbsp;Silicon&nbsp;+&nbsp;Intel · macOS&nbsp;14+ · signed &amp; notarized</p>
+      <p class="hero-note">macOS 14+ · iOS 16+ · iPadOS 16+</p>
     </div>
     <div class="hero-visual" aria-hidden="true">
       <svg class="hero-cat" viewBox="0 0 40 21"><use href="#pxcat-full"/></svg>
@@ -162,7 +174,7 @@
 
         <div class="pain-card">
           <p class="pain">“SSH in one app, file transfer in another — credentials in both.”</p>
-          <p class="fix-lead">Files included.</p>
+          <p class="fix-lead">File transfers on Mac.</p>
           <p class="fix">A dual-pane SFTP browser in the same window, signed in with the
           session's saved credentials — drag &amp; drop transfers and remote files editable in
           your local editor.</p>
@@ -191,7 +203,7 @@
   <section id="screenshots" class="section">
     <div class="wrap">
       <div class="section-head sc-head">
-        <h2 class="section-title">See it in action</h2>
+        <h2 class="section-title">See MaciTTY on Mac</h2>
         <p class="section-sub">Sessions, terminal and file transfer — all in one window.</p>
       </div>
 
@@ -217,7 +229,7 @@
   <section id="features" class="section section-alt">
     <div class="wrap">
       <div class="section-head">
-        <h2 class="section-title">The complete toolkit</h2>
+        <h2 class="section-title">Mac features</h2>
         <p class="section-sub">Everything below is implemented and shipping today.</p>
       </div>
 
@@ -363,11 +375,11 @@
           <p class="pro-tier">Free</p>
           <ul class="pro-list">
             <li>12 saved sessions, unlimited connections</li>
-            <li>Every protocol, SFTP, monitoring, snippets</li>
+            <li>On Mac, all protocols, SFTP, monitoring and snippets</li>
             <li>No time limit, no account needed</li>
           </ul>
           <p class="pro-cta"><a class="mono-link" href="#download">Download free →</a></p>
-          <p class="pro-fine">Included in both builds — upgrade to Pro
+          <p class="pro-fine">Included in both Mac builds — upgrade to Pro
           in-app any time, nothing to reinstall.</p>
         </div>
 
@@ -403,7 +415,7 @@
       <div class="checklist-card">
         <div class="check-row">
           <svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div><strong>Your data lives on your Mac</strong><span>Local first — sync only happens when you opt in.</span></div>
+          <div><strong>Your data stays on your device</strong><span>Local first — sync only happens when you opt in.</span></div>
         </div>
         <div class="check-row">
           <svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -440,11 +452,15 @@
   <!-- DOWNLOAD CTA -->
   <section id="download" class="cta">
     <div class="wrap cta-inner">
-      <h2>Take it for a spin.</h2>
-      <p class="cta-sub">Grab the latest build — free tier included, universal, no account.</p>
+      <h2>Download MaciTTY</h2>
+      <p class="cta-sub">For iPhone and iPad · iOS 16+ or iPadOS 16+</p>
+        <a class="store-badge" href="https://apps.apple.com/us/app/macitty-ssh-client/id6833646872?itscg=30200&amp;itsct=apps_box_badge&amp;mttnsubad=6833646872" data-goatcounter-click="download-app-store" data-goatcounter-title="App Store — CTA">
+          <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1798243200" alt="Download on the App Store for iPhone and iPad" width="246" height="82">
+        </a>
+      <p class="cta-sub mac-download">For Mac · macOS 14+ · Apple silicon and Intel</p>
       <div class="cta-cat">
         <svg class="cta-cat-svg" viewBox="0 0 40 21" aria-hidden="true"><use href="#pxcat-full"/></svg>
-        <a class="btn btn-primary btn-big" href="MaciTTY-latest.dmg" data-goatcounter-click="download-dmg" data-goatcounter-title="DMG download — CTA">Download latest build</a>
+        <a class="btn btn-primary btn-big" href="MaciTTY-latest.dmg" data-goatcounter-click="download-dmg" data-goatcounter-title="DMG download — CTA">Download for macOS</a>
       </div>
       <p class="cta-note">v1.2.2 · signed and notarized by Apple — open the DMG and drag MaciTTY to Applications. The app checks for updates itself, so you'll always be on the latest build.</p>
       <p class="cta-brew">or install via Homebrew — <code>brew install --cask knstntnkek/macitty/macitty</code></p>
